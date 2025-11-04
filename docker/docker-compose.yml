@@ -1,0 +1,25 @@
+version: '3.1'
+
+services:
+  app:
+    image: 'sha256:33c5b25833743c6cb82423b69ecb41d3812cb9bae63c654e59ec3e83f8091046'
+    container_name: app
+    expose:
+      - '8080'
+    ports:
+      - '8080:8080'
+    environment:
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_URL=jdbc:postgresql://db:5432/restapi_course_db
+    depends_on:
+      - db
+  db:
+    image: 'postgres'
+    container_name: db
+    expose:
+      - '5432'
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=restapi_course_db
